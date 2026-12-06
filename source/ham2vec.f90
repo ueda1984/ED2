@@ -485,11 +485,47 @@ contains
     end subroutine write_spool_batch
 
     subroutine fill_cache_batch(first,last,batch_max,direct_pass)
+      !$ use omp_lib, only: omp_get_num_threads
       integer, intent(in) :: first,last,direct_pass
       integer, intent(out) :: batch_max
-      integer :: ib
+      integer :: ib,k,occupation_threads,occupation_status
+      integer, parameter :: occupation_site_limit=16384
+      integer(basis_int), parameter :: occupation_total_limit=2097152_basis_int
+      integer(basis_int) :: occupation_queries,occupation_rows,occupation_setup
+      integer, allocatable :: occupations(:)
+      logical :: use_occupations
       batch_max=1
-    !$omp parallel do private(n0,n1,n2,i1,i2,s,ni,id,ell,i,j,ib,st_list,c,jd,pos) reduction(max:batch_max)
+    !$omp parallel private(n0,n1,n2,i1,i2,s,ni,id,ell,i,j,ib,st_list,c,jd,pos,k, &
+    !$omp& occupation_threads,occupation_status,occupation_queries,occupation_rows,occupation_setup, &
+    !$omp& occupations,use_occupations) reduction(max:batch_max)
+      ! Occupation counts are integers, so reusing them changes neither the
+      ! Hamiltonian expressions nor their accumulation or record order.
+      ! Allocate outside the row loop, then touch only occupied sites when
+      ! filling and clearing a row. Bound this extra scratch to 64 KiB per
+      ! worker and 8 MiB per team with the supported 32-bit site indices.
+      occupation_threads=1
+      !$ occupation_threads=omp_get_num_threads()
+      use_occupations=.false.
+      if(NODmax>=2.and.NOS>=0.and.NOS<occupation_site_limit)then
+        if(int(NOS,basis_int)+1_basis_int<= &
+            occupation_total_limit/int(occupation_threads,basis_int))then
+          occupation_queries=int(NO_one,basis_int)+2_basis_int*int(NO_two,basis_int)
+          occupation_rows=max(1_basis_int, &
+            int(last-first+1,basis_int)/int(occupation_threads,basis_int))
+          occupation_setup=2_basis_int*int(NODmax,basis_int)+ &
+            (int(NOS,basis_int)+occupation_rows)/occupation_rows
+          ! Sparse operators and tiny populations can cost less with COUNT.
+          ! Estimate the saved scans against histogram setup and row clearing.
+          if(occupation_queries>4_basis_int+occupation_setup/(int(NODmax,basis_int)-1_basis_int))then
+            allocate(occupations(0:NOS),stat=occupation_status)
+            if(occupation_status==0)then
+              occupations=0
+              use_occupations=.true.
+            end if
+          end if
+        end if
+      end if
+    !$omp do
     do i = first, last
       ib = i - first + 1
       wk_loc(1,ib)  = i
@@ -497,11 +533,22 @@ contains
       wk_ele(:,ib) = zz
       jd = 2
       st_list = list_fly(list_s(i),NODmax,NODmin,NOS)
-      n0 = count(st_list == 0 )
+      if(use_occupations)then
+        do k=1,NODmax
+          occupations(st_list(k))=occupations(st_list(k))+1
+        end do
+        n0=occupations(0)
+      else
+        n0=count(st_list==0)
+      end if
       !
       do j = 1, NO_one
         i1 = p_one(j)
-        n1 = count(st_list == i1)
+        if(use_occupations)then
+          n1=occupations(i1)
+        else
+          n1=count(st_list==i1)
+        end if
         wk_ele(1,ib) = wk_ele(1,ib) + hvec(3,j) * (local_spin(i1)-n1)
         ! - term
         c = 0.5d0 * ( hvec(1,j) + zi * hvec(2,j) )
@@ -539,8 +586,13 @@ contains
       do j = 1, NO_two
         i1 = p_two(1,j)
         i2 = p_two(2,j)
-        n1 = count(st_list == i1)
-        n2 = count(st_list == i2)
+        if(use_occupations)then
+          n1=occupations(i1)
+          n2=occupations(i2)
+        else
+          n1=count(st_list==i1)
+          n2=count(st_list==i2)
+        end if
         ! zz term
         wk_ele(1,ib) = wk_ele(1,ib) + Jint(3,j) * &
           (local_spin(i1)-n1)*(local_spin(i2)-n2)
@@ -707,7 +759,15 @@ contains
           if(pos/=csr_rowptr(i+1))error stop 'ED2_CSR_DIRECT_BUILD row copy mismatch'
         end if
       end if
+      if(use_occupations)then
+        do k=1,NODmax
+          occupations(st_list(k))=0
+        end do
+      end if
     end do
+    !$omp end do nowait
+      if(allocated(occupations))deallocate(occupations)
+    !$omp end parallel
 
     end subroutine fill_cache_batch
   end subroutine make_wk_loc_and_ele
