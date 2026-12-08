@@ -103,6 +103,14 @@ and [model-specific optimization tips](examples/optimization-tips.md) for
 prerequisites, compiler policies, and the distinction between cache-array
 payload and whole-process memory.
 
+The subsequent [official integration in PR #10](https://github.com/QS-Cube/ED2/pull/10)
+on 8 December 2026 includes the reviewed development snapshot: certified
+lexicographic representatives, integer and capacity safeguards, further
+Hamiltonian-cache paths and expanded native validation. See the
+[official integration baseline](reference/release-qualification.md#official-integration-baseline-8-december-2026)
+and [certified lexicographic basis](development/certified-lex-basis.md) for
+source-pinned evidence and the applicable options and limitations.
+
 A merge to `main` is not a tagged release. Verify the source commit used to
 build an executable and the Read the Docs build commit when comparing versions.
 Separate experimental fork branches are not part of the official feature set

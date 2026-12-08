@@ -18,7 +18,10 @@ merge [`e1decf7fe76f684e393173d1282add5916e312f7`](https://github.com/ueda1984/E
 The upstream comparison baseline for this preparation is
 [`2bf0ea851170b4ec25b445d73cce07828005b862`](https://github.com/QS-Cube/ED2/commit/2bf0ea851170b4ec25b445d73cce07828005b862).
 These are historical immutable references, not assertions about either branch's
-future head. Record the actual candidate and reviewed upstream commits when
+future head. The reviewed snapshot was integrated into official main as
+[`055e4177ca88393e02d15d16a362016fae16110b`](https://github.com/QS-Cube/ED2/commit/055e4177ca88393e02d15d16a362016fae16110b)
+on 8 December 2026. Use the actual official main as the parent of further
+release preparation; see the [integration baseline](release-qualification.md#official-integration-baseline-8-december-2026). Record the actual candidate and reviewed upstream commits when
 preparing integration:
 
 ```bash
@@ -46,7 +49,7 @@ an actual release.
 | Source candidate | `candidate_inventory.py` JSON | Exact committed files and their difference from the reviewed upstream snapshot |
 
 Run the documentation checks with the commands in
-[`tests/docs_qa/README.md`](https://github.com/ueda1984/ED2/tree/main/tests/docs_qa).
+[`tests/docs_qa/README.md`](https://github.com/QS-Cube/ED2/tree/main/tests/docs_qa).
 The pinned local MathJax mode gives repeatable browser evidence. It does not
 establish live CDN availability or a successful versioned Read the Docs
 deployment; those are separately observed publication checks.
@@ -70,7 +73,7 @@ the exact fork commit `954e3e20cdf36a0737915d773a043842bf4d7e70`
 with both correlation formats and independent dimension/observable checks.
 A fresh final-candidate ex9 qualification needs both complete correlation
 files. The dedicated
-[`ex9-reproduction.yml`](https://github.com/ueda1984/ED2/blob/main/.github/workflows/ex9-reproduction.yml)
+[`ex9-reproduction.yml`](https://github.com/QS-Cube/ED2/blob/main/.github/workflows/ex9-reproduction.yml)
 workflow computes the full example with GNU 14, OpenMP 2 and BLAS 1 and
 retains the immutable checkout, configured build, executable bytes, all
 inputs, both correlation files and comparison receipt. Its final artifact
@@ -183,7 +186,7 @@ the locally available candidate Git tree. The tool requires a fresh
 successful first manual-dispatch attempt for each workflow and never
 declares a release qualified. Preserve and inspect the complete evidence;
 rights and publication approval remain separate. See also the
-[collector instructions in the source tree](https://github.com/ueda1984/ED2/blob/main/tests/docs_qa/README.md#frozen-candidate-ci-receipt-collection-and-offline-readback).
+[collector instructions in the source tree](https://github.com/QS-Cube/ED2/blob/main/tests/docs_qa/README.md#frozen-candidate-ci-receipt-collection-and-offline-readback).
 
 This procedure adds no new performance measurement and does not require
 publishing a provisional tag.
@@ -220,9 +223,10 @@ archive and cannot by itself supply these historical cross-build objects.
 
 ## Integration and publication remain separate actions
 
-The development fork can hold the reviewed candidate, exact artifacts and
-upstream diff while maintainer integration is prepared. Updating
-`QS-Cube/ED2`, choosing the actual publication date, publishing a Git tag or
+The development fork can hold proposed changes and exact evidence, but the
+canonical release source is `QS-Cube/ED2`. The reviewed snapshot has already
+been integrated in PR #10; subsequent changes still require their own review.
+Choosing the actual publication date, publishing a Git tag or
 GitHub Release, and activating versioned documentation are separate actions
 under the appropriate repository authority. Record their observed outcomes
 after completion. Add an archival DOI only after it has actually been issued.

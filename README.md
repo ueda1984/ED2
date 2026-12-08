@@ -32,7 +32,12 @@ release, and two-pass construction were merged into official `main` in
 controls remain **off by default**. See
 [performance and memory](docs/user-guide/performance-and-memory.md) for their
 prerequisites and allocation accounting. Separate cubic-specific experimental
-fork features are not implied by this merge. Record the actual source commit;
+fork features are not implied by that earlier merge. The reviewed development
+snapshot, including certified lex basis construction, checked integer and
+capacity controls, and the extended scientific validation suite, was integrated
+into official main in [PR #10](https://github.com/QS-Cube/ED2/pull/10) on
+8 December 2026. See the [official integration evidence](docs/reference/release-qualification.md#official-integration-baseline-8-december-2026)
+for its exact source and validation scope. Record the actual source commit;
 `main` and Read the Docs `latest` are moving references, not release identifiers.
 
 ## Build with GNU Fortran

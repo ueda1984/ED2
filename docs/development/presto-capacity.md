@@ -3,7 +3,7 @@
 The integer model permits large raw spaces without promoting the LP64 solver
 arguments. The next question is whether the **reduced basis, Hamiltonian cache
 and solver vectors** fit the intended run. The standalone
-[`tests/large_capacity/preflight.py`](https://github.com/ueda1984/ED2/blob/main/tests/large_capacity/preflight.py)
+[`tests/large_capacity/preflight.py`](https://github.com/QS-Cube/ED2/blob/main/tests/large_capacity/preflight.py)
 tool answers the counting and array-payload parts with exact Python integer
 arithmetic. It does not run ED2 or measure PRESTO performance.
 

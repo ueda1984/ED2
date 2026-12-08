@@ -45,6 +45,13 @@ optional complex-CSR/partial-cache Hamiltonian actions.
   measurements with distinct timing scopes and explicit qualification
   limits; see the [benchmark methodology](docs/vp/benchmark-methodology.md).
 
+- Official integration in [PR #10](https://github.com/QS-Cube/ED2/pull/10)
+  succeeded under MIT; all 15 PR jobs and 14 post-merge jobs passed.
+  The [official integration baseline](docs/reference/release-qualification.md#official-integration-baseline-8-december-2026)
+  records the tested tree, source archive, full ex9 PR result and exact
+  source identities. These are integration receipts, not the final
+  release-SHA qualification.
+
 See [compiler validation](docs/reference/backend-validation.md) and
 [release qualification](docs/reference/release-qualification.md) for exact
 source revisions, CI runs, solver residuals, benchmark limits and raw

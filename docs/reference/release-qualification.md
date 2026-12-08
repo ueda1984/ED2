@@ -69,6 +69,72 @@ checks complement a successful unpacked `make distcheck`; neither replaces
 scientific tests. Run `python3 -B tests/test_release_guards.py` for the negative
 cases covering omitted/tampered solver sources and metadata transitions.
 
+## Official integration baseline (8 December 2026)
+
+The reviewed development snapshot was integrated into the canonical repository
+in [PR #10](https://github.com/QS-Cube/ED2/pull/10) by an ordinary
+two-parent merge. This preserves the historical reference commits used in
+native cross-build comparisons. The PR checkout and the subsequent official
+integration commit are distinct commits with identical Git trees.
+
+| Identity | Full Git ID |
+| --- | --- |
+| Reviewed development head | `2200336a5ad05ce46579514709fd895791c9023a` |
+| Official PR test checkout | `3b795d32fa9ed596d38b5ffcaef1b63efa6e0c31` |
+| Integrated official main | `055e4177ca88393e02d15d16a362016fae16110b` |
+| Shared Git tree | `cce9a68afad0ecb8fa6abb85b1f66b14de9c6bf0` |
+
+All eight PR workflows (15 jobs) and all seven post-merge push workflows
+(14 jobs) succeeded. Independent receipt review matched the first checkout
+SHA, artifact IDs and upload digests in every job. All 15 PR artifact ZIPs
+and 14 push artifact ZIPs were retained and their server-reported SHA-256
+values, file lengths and ZIP integrity checked. The original full-ex9 run
+belongs to the PR checkout, not the integrated commit.
+
+| Workflow | Official PR run | Official main push run |
+| --- | --- | --- |
+| GNU generic complex CSR | [47999072795](https://github.com/QS-Cube/ED2/actions/runs/47999072795) | [48001644685](https://github.com/QS-Cube/ED2/actions/runs/48001644685) |
+| Direct CSR | [47999072734](https://github.com/QS-Cube/ED2/actions/runs/47999072734) | [48001644690](https://github.com/QS-Cube/ED2/actions/runs/48001644690) |
+| Padded-cache release | [47999072640](https://github.com/QS-Cube/ED2/actions/runs/47999072640) | [48001644674](https://github.com/QS-Cube/ED2/actions/runs/48001644674) |
+| Certified lex basis | [47999072823](https://github.com/QS-Cube/ED2/actions/runs/47999072823) | [48001644723](https://github.com/QS-Cube/ED2/actions/runs/48001644723) |
+| Intel ifx/LP64 oneMKL | [47999072787](https://github.com/QS-Cube/ED2/actions/runs/47999072787) | [48001644702](https://github.com/QS-Cube/ED2/actions/runs/48001644702) |
+| Documentation | [47999072730](https://github.com/QS-Cube/ED2/actions/runs/47999072730) | [48001644805](https://github.com/QS-Cube/ED2/actions/runs/48001644805) |
+| Source archive | [47999072643](https://github.com/QS-Cube/ED2/actions/runs/47999072643) | [48001644763](https://github.com/QS-Cube/ED2/actions/runs/48001644763) |
+| Full native ex9 | [47999072788](https://github.com/QS-Cube/ED2/actions/runs/47999072788) | Not triggered by push |
+
+The PR ex9 artifact 16140109675 retains the complete numerical output,
+including both correlation tables, build and executable receipts and
+79 internal file hashes. The pinned comparison program reproduced its
+recorded result when rerun on the retained outputs: specified-sector
+energy 736.7224213680657, maximum energy discrepancy 2.274e-13,
+local magnetization discrepancy 1.245e-12, Cartesian discrepancy
+1.917e-10 and ladder discrepancy 4.523e-11 after the explicit historical
+reference projection. The raw ladder discrepancy (about 1.3915e-5)
+remains recorded. This readback does not independently solve the
+eigenproblem or verify a retained final eigenvector.
+
+The official push source archive (artifact 16140928156) and PR source
+archive (artifact 16140750593) each contain 410 declared inputs and
+20 generated files. The 430 regular files and executable modes agree
+exactly; different member modification times give different tarball
+SHA-256 values. The push tarball SHA-256 is
+`d8c09c536b3eaf87eeb655e2bf320dd86a5a74195809fcfa0ba446dd3c050137`.
+The distribution is not the GitHub automatic tag snapshot and is not
+a published release archive. Retain the actual final tested tarball.
+
+The maintainer observed successful Read the Docs build
+[36475832](https://app.readthedocs.org/projects/ed2/builds/36475832/)
+for the integrated commit, including a strict MkDocs build.
+This establishes the build receipt, not an independent check of live
+page delivery or a versioned documentation deployment.
+
+The baseline was integrated under MIT with no publication date or
+version tag. It is not the eventual release commit. Complete the
+eight manual-dispatch final-candidate checks, archive and metadata
+review, and publication approval separately. Historical PRESTO
+measurements retain their own source identities; this integration
+and receipt audit do not constitute new timing evidence.
+
 ## How to complete the 1000-site ex9 verification
 
 The `script_cubic_sp_HB/run.sh` example uses a periodic \(10\times10\times10\)
