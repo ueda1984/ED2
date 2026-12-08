@@ -1,0 +1,32 @@
+# CPC manuscript post-integration amendments (8 December 2026)
+
+**Author-review only.** Target the actual latest manuscript, `ED2_CPC_SUBMISSION_EX9_31877_20261208.zip` (9-page main manuscript and 9-page supplement). Library metadata and the indexed text of both PDFs were available, but authorized raw-byte retrieval of the TeX ZIP and PDFs failed. No original LaTeX, numerical data, figures or software source was edited. A separate amendment package was prepared; do not merge this review branch into official software main.
+
+## Anchored edits to the December 8 manuscript
+
+| Target | Amendment |
+| --- | --- |
+| Abstract, final independent-validation sentence | Replace with: "Independent finite-system calculations verify spectra and local observables for mixed-spin and transverse-field problems in three compiler configurations." |
+| Program Summary | Canonical developer repository QS-Cube/ED2, 1.0.0 unpublished candidate, MIT, Fortran/OpenMP and LP64 BLAS/LAPACK. Preserve the ordinary summary unless the authors/editor select the new-version form. |
+| Sec. 2.3 | Add: "Orbit-based pruning and stabilizer chains are established tools for canonical image searches under permutation groups [Jefferson et al.]. Here they are specialized to bounded spin-occupation multisets and the phase-aware construction of symmetry-adapted Hamiltonian bases." |
+| Sec. 3.6 | Preserve the existing local 77-case campaign and add: "The same suite was subsequently executed at the official integration checkout using GNU Fortran 13 and 14 and Intel ifx. Independent tensor-product operator reconstruction verified all 77 cases for each configuration, with maximum spectral and local-spin differences of 2.05e-14 J and 1.75e-15, respectively. The supplementary material distinguishes these checks from the earlier local run." |
+| Supplement S5 | Add official cross-compiler audit: 77 cases per configuration, 231 executions, 4308 eigenvalues and 1296 local spin components, independently reconstructed tensor-product operator/group-average projection. Largest dense reference dimension 188. Maximum errors by GNU13/GNU14/ifx: 2.04281e-14/2.04281e-14/1.86518e-14 J and 1.74861e-15/1.74861e-15/1.63758e-15 for local spin. The nine finite-ring crossing fields and five retained-window susceptibility extrapolations per backend were rechecked. Maximum discrepancy in J chi_s: 3.10045e-10 (magnetization derivative), 1.27112e-8 (energy curvature). Preserve the older S3/S4 tables and numerical data. |
+| Fig. 1, Sec. 3.5 and Sec. 4, S8 | Use frozen-source or December-source instead of ambiguous current-source. Do not alter measured values. |
+| Code/data availability | Identify the official repository and 8 December integration. The experiments retain their historical frozen identities. Cite official source and actual released archive only once approved; do not invent DOI. |
+| Methods and AI declaration | Separate research/software/code-development disclosure from manuscript preparation. Record actual tools/versions and authors' verification; no assumed author sign-off. |
+
+The latest manuscript already includes 140608 sites, V4/V5, cache coverage and Hx scaling, 31851, the local 77 cases, and the full PRESTO ex9 reproduction. No reason to replace or regenerate those data from this audit. The actual cross-compiler native checkout was `055e4177ca88393e02d15d16a362016fae16110b`. Official PR11 `1a26d85dca64c4a3897c34f03b2453a2ff44469c` changed six documentation files only. Prior benchmark identities remain distinct. Native final vectors were not archived for the application suite; no independently reconstructed native residual is claimed. The GNU floating-point flags and the separate local LAPACK diagnostic are retained in the reproduction evidence without asserting a definitive CI-library cause.
+
+## Verified references and editorial boundaries
+
+- C. Jefferson, E. Jonauskyte, M. Pfeiffer, R. Waldecker, *Minimal and canonical images*, J. Algebra 521 (2019), 481–506. https://doi.org/10.1016/j.jalgebra.2018.11.009 . This directly relevant reference is not among the current 18 bibliography entries. Retain Seress and cite this as general permutation-group prior art, not a claim of code ancestry.
+- Previous QS3 paper: https://doi.org/10.1016/j.cpc.2022.108369 and prior archive https://doi.org/10.17632/yc6jytvf8v.1 . The prior work already supports occupation-based ED, translation, Lanczos/thick restart and dynamical structure factors in spin-half U(1) systems. ED2 extends the physical model, bounded occupations, certified spatial projection and resource-controlled caches. It does not necessarily supersede QS3's entire functionality.
+- Elsevier CPC description: https://shop.elsevier.com/journals/computer-physics-communications/0010-4655 ; CPC Program Library: https://data.mendeley.com/journal/00104655 . The CPiP track fits; exact journal-specific Guide for Authors endpoints were inaccessible. Recent NESSi 2.0 (https://doi.org/10.1016/j.cpc.2026.110456) illustrates a New Version Program Summary for an extension; it does not establish that this form is mandatory for ED2.
+- Elsevier updated journal AI policy: https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals . Research code-development/analysis use must be described as methodology as applicable, distinct from the manuscript declaration. Keep actual model/version history and human verification record. The current 8 December amendment used ChatGPT GPT-6.2; do not retroactively assign that model to earlier work.
+- Software metadata at PR11 credits Ueda, Yamamoto and Shimokawa in CFF; the paper names Ueda and Yamamoto. Review the separate authorship/software-credit decisions without changing either unilaterally.
+
+## Remaining publication gates
+
+Apply the amendment to the original latest TeX, compile and inspect the actual two-column main and supplement, reconcile bibliography keys and references, verify data and figure bytes unchanged, confirm authors' CRediT/declarations/acknowledgments, check exact CPC submission requirements, settle license authority and publication date, run final-candidate-bound eight workflows and full ex9, then verify tag/archive/publication. MIT is effective pending any authorized transition. Neither this amendment nor earlier green CI establishes final-release qualification.
+
+See also `official-source-crosswalk-20261208.md` and `official-application-audit-20261208.md` in this branch.
