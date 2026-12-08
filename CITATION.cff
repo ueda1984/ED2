@@ -17,7 +17,8 @@ url: "https://ed2.readthedocs.io"
 # Unpublished release candidate; set date-released only for the actual release.
 version: 1.0.0
 
-license: MIT
+# License of ED2 project software; see NOTICE for separate materials.
+license: Apache-2.0
 
 keywords:
   - exact diagonalization

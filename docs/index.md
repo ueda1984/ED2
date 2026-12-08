@@ -165,7 +165,11 @@ and journal articles. Contributor metadata is available in
 
 ## License, maintainers, and support
 
-ED2 uses the [MIT License](https://github.com/QS-Cube/ED2/blob/main/LICENSE).
+ED2 project software uses the [Apache License 2.0](https://github.com/QS-Cube/ED2/blob/main/LICENSE).
+The [historical MIT license](https://github.com/QS-Cube/ED2/blob/main/LICENSE-MIT)
+and [distribution notices](https://github.com/QS-Cube/ED2/blob/main/NOTICE)
+are retained; separate materials keep their applicable terms. See the
+[license transition review](reference/license-transition.md).
 Maintainers listed here are Hiroshi Ueda and Daisuke Yamamoto; citation
 metadata lists the software contributors.
 

@@ -118,7 +118,9 @@ class ArchiveTests(unittest.TestCase):
         files = {
             "README.md": "Release test fixture\n",
             "RELEASE_NOTES_v1.0.0.md": "v1.0.0 notes fixture\n",
-            "LICENSE": "MIT\n",
+            "LICENSE": "Apache-2.0 fixture\n",
+            "LICENSE-MIT": "historical MIT fixture\n",
+            "NOTICE": "distribution notice fixture\n",
             "CITATION.cff": "cff-version: 1.2.0\n",
             "configure.ac": "AC_INIT([QS3-ED2], [1.0.0])\n",
             "Makefile.am": "SUBDIRS = source tests script_chain\n",
@@ -210,6 +212,20 @@ class ArchiveTests(unittest.TestCase):
         self.pack(corrupt="RELEASE_NOTES_v1.0.0.md")
         with self.assertRaisesRegex(ValueError, "byte mismatch"):
             self.audit()
+
+    def test_missing_license_notices_rejected(self):
+        for name in ("LICENSE", "LICENSE-MIT", "NOTICE"):
+            with self.subTest(name=name):
+                self.pack(omit=(name,))
+                with self.assertRaisesRegex(ValueError, name):
+                    self.audit()
+
+    def test_tampered_license_notices_rejected(self):
+        for name in ("LICENSE", "LICENSE-MIT", "NOTICE"):
+            with self.subTest(name=name):
+                self.pack(corrupt=name)
+                with self.assertRaisesRegex(ValueError, "byte mismatch"):
+                    self.audit()
 
     def test_missing_solver_rejected(self):
         self.pack(omit=("source/ham2vec.f90",))

@@ -59,11 +59,12 @@ vs historically projected ladder-correlation comparisons.
 
 ## License and source boundary
 
-The development candidate remains MIT-licensed. Apache-2.0 is the preferred
-future license candidate under a separate rights and notice review; it is not
-an effective change. See the [license transition proposal](docs/reference/license-transition.md).
-The final versioned release must state its actual approved license and
-preserve all applicable historical and third-party notices.
+The ED2 project software in this candidate is licensed under
+[Apache-2.0](LICENSE). The original [MIT notice](LICENSE-MIT) and
+[distribution notices](NOTICE) are included; historical and third-party
+material retains its applicable terms. See the
+[license transition review](docs/reference/license-transition.md).
+This change does not publish the candidate or alter earlier distributions.
 
 The [candidate qualification procedure](docs/reference/release-candidate-plan.md)
 distinguishes path-filtered development CI from the full set of checks on the

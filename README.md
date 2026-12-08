@@ -208,9 +208,10 @@ the full Git commit used instead. See the
 
 ## License and maintainers
 
-The repository uses the [MIT License](LICENSE). Apache-2.0 is a proposed
-future license for review, not an effective change; see the
-[license transition review](docs/reference/license-transition.md).
+ED2 project software is licensed under the [Apache License 2.0](LICENSE).
+The [historical MIT notice](LICENSE-MIT) and [distribution notices](NOTICE)
+are retained. Historical materials and third-party components keep their
+applicable terms; see the [license transition review](docs/reference/license-transition.md).
 Maintainers listed here are Hiroshi Ueda and Daisuke Yamamoto; contributor
 citation metadata is provided in `CITATION.cff`.
 

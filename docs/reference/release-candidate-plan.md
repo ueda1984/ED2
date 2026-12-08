@@ -7,9 +7,10 @@ when preparing a candidate.
 
 This plan builds on [release qualification](release-qualification.md). It does
 not change the approved version, release date, tag, published repository or
-existing historical reference files. The proposed
-[Apache-2.0 transition](license-transition.md) is a separate prepublication
-review; do not change the effective license without scope and authorization.
+existing historical reference files. The
+[Apache-2.0 transition](license-transition.md) applies to project software
+in the reviewed candidate; preserve the legacy MIT and third-party notices
+and verify their inclusion in the final distribution.
 
 ## Define the candidate by its files
 

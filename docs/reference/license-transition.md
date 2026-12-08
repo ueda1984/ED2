@@ -1,11 +1,18 @@
-# License transition review (proposal)
+# License transition review
 
-**Status: proposed; not in effect.** ED2 currently uses the repository's
-[MIT license](https://github.com/QS-Cube/ED2/blob/main/LICENSE). The preferred
-candidate for a future project-code license is Apache License 2.0
-(`Apache-2.0`). Neither this review nor an unreleased version number changes
-any existing grant. Do not describe ED2 as Apache-licensed until the scoped
-transition has been approved and implemented.
+**Candidate license: Apache-2.0 for ED2 project software.** The authorized
+transition applies to the project software in this checkout. The
+[Apache license](https://github.com/QS-Cube/ED2/blob/main/LICENSE),
+[historical MIT license](https://github.com/QS-Cube/ED2/blob/main/LICENSE-MIT)
+and [distribution notices](https://github.com/QS-Cube/ED2/blob/main/NOTICE)
+state the scope and exceptions. Earlier lawful MIT copies retain their terms;
+third-party and separately retained historical materials are not relicensed.
+The release date, final qualification, and publication remain separate.
+
+The sections below preserve the pre-transition historical review and its
+then-pending decision gates for provenance. They describe the earlier MIT
+baselines, not the current candidate license. The archived inventories and
+measurement receipts have not been rewritten.
 
 ## Why consider Apache-2.0?
 

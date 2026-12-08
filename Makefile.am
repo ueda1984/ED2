@@ -20,6 +20,8 @@ EXTRA_DIST = \
   README.md \
   RELEASE_NOTES_v1.0.0.md \
   LICENSE \
+  LICENSE-MIT \
+  NOTICE \
   CITATION.cff \
   mkdocs.yml \
   .readthedocs.yaml \

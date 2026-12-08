@@ -1,0 +1,25 @@
+ED2 (QS3-ED2)
+
+Historical copyright notice: Copyright (c) 2023 QS-Cube.
+The complete historical MIT license is preserved verbatim in LICENSE-MIT.
+Previously distributed MIT copies retain their existing terms.
+
+The ED2 project software (including its project-authored source, input
+generators, build templates, tests, scripts, configuration and documentation)
+is licensed under the Apache License, Version 2.0, in LICENSE. This notice
+does not change ownership or extend any patent grant beyond that license.
+
+Exceptions and separate materials:
+- Generated Autoconf/Automake files and helpers (including configure,
+  aclocal.m4, config.h.in, Makefile.in, compile, depcomp, missing,
+  test-driver and install-sh) retain their applicable embedded notices,
+  licenses and distribution exceptions. Historical generated build output
+  is likewise not relicensed by this notice.
+- Historical manuals, archived data and reference outputs, benchmark
+  evidence, and old tracked binaries retain their existing applicable
+  terms. Their bytes and historical source identities are not changed.
+- Third-party material and external libraries retain their own terms;
+  linked BLAS/LAPACK implementations are not relicensed as ED2. A separate
+  binary distribution must include its applicable license notices.
+
+No affiliation with the Apache Software Foundation is implied.
